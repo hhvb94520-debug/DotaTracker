@@ -1,102 +1,33 @@
-<!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DotaTracker — статистика игроков</title>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DotaTracker</title>
 <style>
-:root{--bg:#090d16;--panel:#111827;--panel2:#151f30;--line:#253249;--text:#edf3ff;--muted:#91a0b8;--accent:#f05b45;--cyan:#51c6d9;--green:#4bd39a;--red:#ff6b75}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1b2b40 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
-.wrap{max-width:1180px;margin:auto;padding:28px 20px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
-.brand{display:flex;align-items:center;gap:12px;font-weight:850;font-size:21px;letter-spacing:.2px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#ff785c,#b72f36);display:grid;place-items:center;box-shadow:0 8px 25px #e74c3c33;font-size:21px}
-.tag{color:var(--muted);font-size:12px;border:1px solid var(--line);padding:7px 11px;border-radius:30px}
-.hero{padding:30px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,#17263a,#111827 65%);box-shadow:0 18px 55px #0003}
-.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}.hero h1{font-size:clamp(27px,4vw,40px);line-height:1.12;margin:10px 0}.hero p{color:var(--muted);margin:0 0 22px;max-width:650px}
-.search{display:flex;gap:10px;max-width:780px}.search input{flex:1;min-width:0;background:#0b1220;border:1px solid #33445f;border-radius:12px;padding:15px 16px;color:white;font-size:15px;outline:none}.search input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #51c6d922}
-button{border:0;border-radius:12px;padding:0 21px;background:var(--accent);color:white;font-weight:800;cursor:pointer;transition:.18s}button:hover{filter:brightness(1.1);transform:translateY(-1px)}button:disabled{opacity:.55;cursor:wait;transform:none}
-.hint{font-size:12px;color:var(--muted);margin-top:11px}.status{margin-top:16px;color:var(--muted);font-size:13px;min-height:20px}.status.error{color:#ff9298}.status.ok{color:var(--green)}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:18px 0}.stat,.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:17px;padding:18px}.stat small{color:var(--muted);display:block;font-size:12px}.stat strong{font-size:26px;display:block;margin-top:6px;letter-spacing:-.6px}
-.profile{display:flex;align-items:center;gap:17px}.avatar{width:76px;height:76px;border-radius:18px;object-fit:cover;background:#26344a}.pname{font-size:23px;font-weight:850}.sub{color:var(--muted);font-size:13px;overflow-wrap:anywhere}.section{display:flex;align-items:center;justify-content:space-between;margin:27px 0 12px}.section h2{font-size:17px;margin:0}.source{font-size:11px;color:var(--muted)}
-.matches{display:grid;gap:9px}.match{display:grid;grid-template-columns:1.1fr 1fr .8fr .7fr;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px 15px}.win{color:var(--green);font-weight:800}.loss{color:var(--red);font-weight:800}.muted{color:var(--muted)}
-.hero-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.hero-item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;justify-content:space-between;gap:8px}.hero-item b{font-size:13px}.hero-item span{font-size:12px;color:var(--muted)}
-.sources{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.source-card{display:block;text-decoration:none;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px;transition:.18s}.source-card:hover{border-color:#526987;transform:translateY(-2px)}.source-card b{display:block;margin-bottom:4px}.source-card span{font-size:12px;color:var(--muted)}
-.settings{margin-top:26px}.settings summary{cursor:pointer;color:#c5d2e7;font-weight:700;padding:14px 0}.settings-inner{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px}.settings label{font-size:12px;color:var(--muted);display:block;margin-bottom:7px}.settings input{width:100%;background:#0b1220;border:1px solid var(--line);border-radius:10px;padding:12px;color:white}.note{font-size:12px;color:var(--muted);margin-top:10px}
-.empty{border:1px dashed #34445c;border-radius:16px;padding:27px;text-align:center;color:var(--muted);margin-top:18px}
-footer{color:#6f7e95;font-size:11px;margin-top:28px;text-align:center}
-@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.sources{grid-template-columns:repeat(2,1fr)}.hero-list{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:540px){.wrap{padding:17px 13px 40px}.hero{padding:21px}.search{flex-direction:column}.search button{padding:14px}.match{grid-template-columns:1fr 1fr}.profile{align-items:flex-start}.avatar{width:62px;height:62px}.tag{display:none}}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header class="top"><div class="brand"><div class="logo">D</div><div>DotaTracker <span style="color:var(--accent)">.</span></div></div><div class="tag">PLAYER ANALYTICS · BETA</div></header>
-<section class="hero">
-<div class="eyebrow">Dota 2 player explorer</div>
-<h1>Статистика игрока<br>без лишнего шума.</h1>
-<p>Вставь Steam ID, ссылку на профиль или 32-битный Account ID — соберём доступные данные и покажем источник каждого результата.</p>
-<div class="search"><input id="query" placeholder="Steam ID / ссылка на Steam-профиль / Account ID" autocomplete="off"><button id="searchBtn" onclick="lookup()">Найти игрока</button></div>
-<div class="hint">Пример формата SteamID64: 7656119… · Данные матчей должны быть публичными.</div>
-<div id="status" class="status">Готов к поиску. Для проверки можешь использовать публичный профиль игрока.</div>
-</section>
-<div id="results" hidden>
-<div class="section"><h2>Профиль игрока</h2><span class="source" id="updated"></span></div>
-<div class="card"><div class="profile"><img id="avatar" class="avatar" alt="Аватар"><div><div class="pname" id="name">Игрок</div><div class="sub" id="steamline"></div><div class="sub" id="rankline"></div></div></div></div>
-<div class="grid">
-<div class="stat"><small>Победы</small><strong id="wins">—</strong></div>
-<div class="stat"><small>Поражения</small><strong id="losses">—</strong></div>
-<div class="stat"><small>Win rate</small><strong id="wr">—</strong></div>
-<div class="stat"><small>MMR / оценка</small><strong id="mmr">—</strong></div>
-</div>
-<div class="section"><h2>Часто используемые герои</h2><span class="source">OpenDota</span></div><div id="heroes" class="hero-list"></div>
-<div class="section"><h2>Последние матчи</h2><span class="source">До 20 последних матчей · OpenDota</span></div><div id="matches" class="matches"></div>
-</div>
-<div id="empty" class="empty">Здесь появится статистика после поиска игрока.</div>
-<div class="section"><h2>Источники Dota 2</h2><span class="source">Открыть профиль / аналитику</span></div>
-<div class="sources">
-<a class="source-card" href="https://www.opendota.com/" target="_blank" rel="noopener"><b>OpenDota ↗</b><span>Открытый API и статистика матчей</span></a>
-<a class="source-card" href="https://stratz.com/" target="_blank" rel="noopener"><b>STRATZ ↗</b><span>Продвинутая аналитика через GraphQL API</span></a>
-<a class="source-card" href="https://www.dotabuff.com/" target="_blank" rel="noopener"><b>Dotabuff ↗</b><span>Профили и аналитика сообщества</span></a>
-<a class="source-card" href="https://www.dota2protracker.com/" target="_blank" rel="noopener"><b>Dota2ProTracker ↗</b><span>Профессиональные матчи и сборки</span></a>
-</div>
-<details class="settings">
-<summary>Настройки источников</summary>
-<div class="settings-inner">
-<label for="stratzToken">STRATZ API token (необязательно)</label>
-<input id="stratzToken" type="password" placeholder="Вставь свой STRATZ API token">
-<div class="note">Токен хранится только в текущей открытой странице и не отправляется в OpenDota. В этой версии STRATZ указан как дополнительный источник, но автоматический запрос к нему нужно настроить под актуальную схему API и разрешения токена. Не вставляй сюда пароль Steam или API-ключи от других сервисов.</div>
-</div>
-</details>
-<footer>DotaTracker · Не связан с Valve. Статистика зависит от публичности профиля и доступности сторонних API.</footer>
-</div>
+:root{--bg:#090909;--panel:#171313;--panel2:#241719;--line:#54252a;--text:#fff1f2;--muted:#c59da0;--red:#e52d3a;--good:#43c991;--bad:#ff6874}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif;transition:.2s}
+body.light{color-scheme:light;--bg:#fff7f7;--panel:#fff;--panel2:#ffeded;--line:#efc2c5;--text:#281012;--muted:#80575a;--red:#d51f2b;--good:#087b52;--bad:#c51e2b}
+.wrap{max-width:1100px;margin:auto;padding:22px 16px 50px}.top,.controls,.search,.profile,.section{display:flex;align-items:center;justify-content:space-between;gap:12px}.top{margin-bottom:25px;flex-wrap:wrap}.brand{font-size:22px;font-weight:900;display:flex;align-items:center;gap:10px}.logo{background:linear-gradient(140deg,#ff555b,#850814);padding:8px 14px;border-radius:12px;color:white}.control,button{padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);font-weight:750;cursor:pointer}.active,button.primary{background:var(--red);color:white;border-color:var(--red)}
+.hero,.card,.stat,.match,.heroitem,.source,.settings{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px}.hero{padding:28px;background:linear-gradient(120deg,var(--panel2),var(--panel))}.eyebrow{color:var(--red);font-weight:900;letter-spacing:1.5px;font-size:11px}h1{font-size:clamp(29px,5vw,42px);line-height:1.1;margin:10px 0}.desc,.muted,.hint,.status,.note{color:var(--muted)}.desc{max-width:680px}.search{margin-top:20px}.search input,.settings input{flex:1;min-width:0;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit}.search input:focus{outline:1px solid var(--red)}.hint,.status,.note{font-size:12px;margin-top:10px}.status{min-height:18px}.error{color:var(--bad)}.ok{color:var(--good)}.section{margin:23px 0 10px}.section h2{font-size:17px;margin:0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:4px;overflow-wrap:anywhere}.avatar{width:66px;height:66px;border-radius:14px;object-fit:cover;background:var(--panel2)}.profile{justify-content:flex-start}.name{font-size:22px;font-weight:900}.sub{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.heroes,.sources{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.heroitem{display:flex;justify-content:space-between;gap:8px}.heroitem b{font-size:13px}.heroitem span,.source span{font-size:11px;color:var(--muted)}.list{display:grid;gap:8px}.match{display:grid;grid-template-columns:1.2fr 1fr .8fr .9fr;gap:10px;align-items:center}.win{color:var(--good)}.loss{color:var(--bad)}.sources{grid-template-columns:repeat(4,1fr)}.source{color:var(--text);text-decoration:none}.source b{display:block}details{margin-top:20px}summary{cursor:pointer;font-weight:800;padding:10px 0}.settings label{display:block;color:var(--muted);font-size:12px;margin-bottom:8px}.settings input{width:100%}.empty{text-align:center;border:1px dashed var(--line);border-radius:13px;padding:22px;color:var(--muted);margin-top:17px}footer{text-align:center;color:var(--muted);font-size:11px;margin-top:25px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.sources{grid-template-columns:repeat(2,1fr)}.heroes{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.search{flex-direction:column;align-items:stretch}.match{grid-template-columns:1fr 1fr}.hero{padding:19px}}
+</style></head><body><main class="wrap">
+<header class="top"><div class="brand"><span class="logo">D</span>DotaTracker</div><div class="controls"><button id="ru" class="control active" onclick="setLang('ru')">RU</button><button id="en" class="control" onclick="setLang('en')">EN</button><button class="control" onclick="toggleTheme()" id="themeBtn">☀ Белая тема</button></div></header>
+<section class="hero"><div class="eyebrow">DOTA 2 PLAYER ANALYTICS</div><h1 data-k="headline">Вся статистика Dota 2<br>в одном месте.</h1><p class="desc" data-k="desc">Найди игрока по Steam ID или Account ID и посмотри доступную статистику матчей.</p><div class="search"><input id="query" placeholder="SteamID64 / Account ID"><button class="primary" onclick="lookup()" data-k="search">Найти игрока</button></div><div class="hint" data-k="hint">Вставь SteamID64, ссылку /profiles/ или Account ID.</div><div id="status" class="status">Готов к поиску.</div></section>
+<div id="results" hidden><div class="section"><h2 data-k="profile">Профиль игрока</h2><span class="muted" id="updated"></span></div><div class="card"><div class="profile"><img id="avatar" class="avatar" alt=""><div><div class="name" id="name"></div><div class="sub" id="steamline"></div><div class="sub" id="rankline"></div></div></div></div>
+<div class="stats"><div class="stat"><small data-k="wins">Победы</small><strong id="wins">—</strong></div><div class="stat"><small data-k="losses">Поражения</small><strong id="losses">—</strong></div><div class="stat"><small data-k="wr">Процент побед</small><strong id="wr">—</strong></div><div class="stat"><small data-k="mmr">MMR (оценка)</small><strong id="mmr">—</strong></div></div>
+<div class="section"><h2 data-k="heroes">Популярные герои</h2><span class="muted">OpenDota</span></div><div id="heroes" class="heroes"></div><div class="section"><h2 data-k="matches">Последние матчи</h2><span class="muted">OpenDota</span></div><div id="matches" class="list"></div></div>
+<div id="empty" class="empty" data-k="empty">После поиска здесь появится статистика игрока.</div>
+<div class="section"><h2 data-k="sources">Источники статистики</h2></div><div class="sources"><a class="source" href="https://www.opendota.com/" target="_blank"><b>OpenDota ↗</b><span>Open API</span></a><a class="source" href="https://stratz.com/" target="_blank" class="source"><b>STRATZ ↗</b><span>Advanced analytics</span></a><a class="source" href="https://www.dotabuff.com/" target="_blank" class="source"><b>Dotabuff ↗</b><span>Player profiles</span></a><a class="source" href="https://www.dota2protracker.com/" target="_blank" class="source"><b>Dota2ProTracker ↗</b><span>Pro match data</span></a></div>
+<details><summary data-k="settings">Настройки источников</summary><div class="settings"><label>STRATZ API token (optional)</label><input id="token" type="password" placeholder="API token"><p class="note" data-k="tokenNote">Токен пока не подключён к автоматическим запросам. Не вводи пароль Steam.</p></div></details><footer data-k="footer">Независимый проект, не связанный с Valve. Доступность данных зависит от публичности профиля и API.</footer></main>
 <script>
-const $=id=>document.getElementById(id);
-const API='https://api.opendota.com/api';
-function setStatus(t,type=''){ $('status').textContent=t; $('status').className='status '+type; }
-function parseId(raw){
- let s=raw.trim();
- const m=s.match(/steamcommunity\.com\/profiles\/(\d+)/i); if(m)s=m[1];
- const vanity=s.match(/steamcommunity\.com\/id\/([^/?#]+)/i);
- if(vanity) throw new Error('Ссылка /id/ содержит vanity-имя. Вставь SteamID64 или Account ID — преобразование vanity-ссылок требует отдельного Steam API-ключа.');
- if(!/^\d+$/.test(s)) throw new Error('Не удалось распознать ID. Вставь число SteamID64 или Account ID.');
- let n=BigInt(s);
- if(s.length>=16){n-=76561197960265728n;}
- if(n<=0n || n>4294967295n) throw new Error('ID выглядит некорректно. Проверь число.');
- return n.toString();
-}
-async function get(url){const r=await fetch(url);if(!r.ok)throw new Error('OpenDota ответил ошибкой '+r.status);return r.json();}
-function rankName(tier){
- if(!tier)return 'Ранг не найден';
- const stars=tier%10,med=Math.floor(tier/10);
- const names={1:'Herald',2:'Guardian',3:'Crusader',4:'Archon',5:'Legend',6:'Ancient',7:'Divine',8:'Immortal'};
- return (names[med]||'Ранг')+(med===8?'':' · '+stars+' зв.');
-}
-async function lookup(){
- const btn=$('searchBtn');btn.disabled=true;$('results').hidden=true;$('empty').hidden=false;
- try{
-  setStatus('Ищем профиль и загружаем статистику…');
-  const id=parseId($('query').value);
-  const [p,wl,matches,heroes]=await Promise.all([
-   get(`${API}/players/${id}`),get(`${API}/players/${id}/wl`),
+const $=id=>document.getElementById(id);let lang='ru';
+const dict={ru:{headline:'Вся статистика Dota 2<br>в одном месте.',desc:'Найди игрока по Steam ID или Account ID и посмотри доступную статистику матчей.',search:'Найти игрока',hint:'Вставь SteamID64, ссылку /profiles/ или Account ID.',profile:'Профиль игрока',wins:'Победы',losses:'Поражения',wr:'Процент побед',mmr:'MMR (оценка)',heroes:'Популярные герои',matches:'Последние матчи',empty:'После поиска здесь появится статистика игрока.',sources:'Источники статистики',settings:'Настройки источников',tokenNote:'Токен пока не подключён к автоматическим запросам. Не вводи пароль Steam.',footer:'Независимый проект, не связанный с Valve. Доступность данных зависит от публичности профиля и API.',light:'☀ Белая тема',dark:'● Чёрно-красная тема',loading:'Загружаем данные OpenDota…',bad:'Неверный ID. Введи SteamID64 или Account ID.',missing:'Профиль не найден или данные недоступны в OpenDota.',noheroes:'Нет данных о героях',nomatches:'Нет доступных матчей',error:'Ошибка: ',nodata:'Статистика матчей недоступна',win:'ПОБЕДА',loss:'ПОРАЖЕНИЕ'},en:{headline:'All your Dota 2 stats<br>in one place.',desc:'Find a player by Steam ID or Account ID and view available match statistics.',search:'Find player',hint:'Enter a SteamID64, /profiles/ link, or Account ID.',profile:'Player profile',wins:'Wins',losses:'Losses',wr:'Win rate',mmr:'MMR (estimate)',heroes:'Most-played heroes',matches:'Recent matches',empty:'Player statistics will appear here after searching.',sources:'Statistics sources',settings:'Source settings',tokenNote:'The token is not connected to automatic requests yet. Never enter your Steam password.',footer:'Independent project, not affiliated with Valve. Data availability depends on profile privacy and API access.',light:'☀ Light theme',dark:'● Black & red theme',loading:'Loading OpenDota data…',bad:'Invalid ID. Enter a SteamID64 or Account ID.',missing:'Profile not found or unavailable from OpenDota.',noheroes:'No hero data available',nomatches:'No recent matches available',error:'Error: ',nodata:'Match statistics unavailable',win:'WIN',loss:'LOSS'}};
+function t(k){return dict[lang][k]||k}function setLang(l){lang=l;document.documentElement.lang=l;document.querySelectorAll('[data-k]').forEach(e=>e.innerHTML=t(e.dataset.k));$('ru').classList.toggle('active',l==='ru');$('en').classList.toggle('active',l==='en');$('themeBtn').textContent=t(document.body.classList.contains('light')?'dark':'light')}
+function toggleTheme(){document.body.classList.toggle('light');$('themeBtn').textContent=t(document.body.classList.contains('light')?'dark':'light')}
+const API='https://api.opendota.com/api';function status(s,c=''){ $('status').textContent=s;$('status').className='status '+c}
+function parseId(v){let s=v.trim(),m=s.match(/steamcommunity\\.com\\/profiles\\/(\\d+)/i);if(m)s=m[1];if(!/^\\d+$/.test(s))throw Error(t('bad'));let n=BigInt(s);if(s.length>=16)n-=76561197960265728n;if(n<=0n||n>4294967295n)throw Error(t('bad'));return n.toString()}
+async function get(u){let r=await fetch(u);if(!r.ok)throw Error('OpenDota HTTP '+r.status);return r.json()}
+function rank(v){if(!v)return '—';let n=Math.floor(v/10),names={1:'Herald',2:'Guardian',3:'Crusader',4:'Archon',5:'Legend',6:'Ancient',7:'Divine',8:'Immortal'};return (names[n]||'Rank')+(n===8?'':' · '+v%10+'★')}
+async function lookup(){let b=document.querySelector('.primary');b.disabled=true;$('results').hidden=true;$('empty').hidden=false;try{status(t('loading'));let id=parseId($('query').value);let [p,w,m,h]=await Promise.all([get(`${API}/players/${id}`),get(`${API}/players/${id}/wl`),get(`${API}/players/${id}/recentMatches`),get(`${API}/players/${id}/heroes`)]);if(!p.profile)throw Error(t('missing'));let wins=Number(w.win||0),loss=Number(w.lose||0),total=wins+loss;$('name').textContent=p.profile.personaname||'Dota 2 player';$('avatar').src=p.profile.avatarfull||'';$('steamline').textContent='Account ID: '+id;$('rankline').textContent=rank(p.rank_tier);$('wins').textContent=total?wins:'—';$('losses').textContent=total?loss:'—';$('wr').textContent=total?(wins/total*100).toFixed(1)+'%':'—';$('mmr').textContent=p.mmr_estimate?.estimate?Math.round(p.mmr_estimate.estimate):'—';
+let names={};try{(await get(API+'/heroes')).forEach(x=>names[x.id]=x.localized_name)}catch{}let good=(h||[]).filter(x=>x.games>0).sort((a,b)=>b.games-a.games).slice(0,6);$('heroes').innerHTML='';good.forEach(x=>{let d=document.createElement('div');d.className='heroitem';d.textContent=(names[x.hero_id]||'Hero '+x.hero_id)+' · '+x.games+' games';$('heroes').append(d)});if(!good.length)$('heroes').textContent=t('noheroes');
+$('matches').innerHTML='';(m||[]).slice(0,20).forEach(x=>{let won=x.radiant_win===(x.player_slot<128),d=document.createElement('div');d.className='match';let a=document.createElement('b');a.className=won?'win':'loss';a.textContent=won?t('win'):t('loss');let k=document.createElement('span');k.textContent=`${x.kills}/${x.deaths}/${x.assists}`;let dur=document.createElement('span');dur.textContent=Math.floor((x.duration||0)/60)+' min';let idn=document.createElement('span');idn.textContent='#'+x.match_id;d.append(a,k,dur,idn);$('matches').append(d)});if(!m?.length)$('matches').textContent=t('nomatches');$('updated').textContent=new Date().toLocaleTimeString();$('results').hidden=false;$('empty').hidden=true;status(total?t('profile'):t('nodata'),total?'ok':'')}catch(e){status(t('error')+e.message,'error')}finally{b.disabled=false}}
+$('query').addEventListener('keydown',e=>{if(e.key==='Enter')lookup()});</script></body></html>yers/${id}/wl`),
    get(`${API}/players/${id}/recentMatches`),get(`${API}/players/${id}/heroes`)
   ]);
   if(!p.profile)throw new Error('Профиль не найден в OpenDota. Возможно, игрок не играл в Dota 2 или данные недоступны.');
